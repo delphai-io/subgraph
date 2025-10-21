@@ -1,0 +1,43 @@
+specVersion: 1.0.0
+indexerHints:
+  prune: auto
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum
+    name: DelphAI
+    network: bsc
+    source:
+      address: "0xAdEd0510716a00D093b0C77E6a45D92588FD51eE"
+      abi: DelphAI
+      startBlock: 65410659
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Market
+        - ProtocolStats
+        - User
+        - FeeUpdate
+        - ResolverUpdate
+        - FeeWithdrawal
+      abis:
+        - name: DelphAI
+          file: ./abis/DelphAI.json
+      eventHandlers:
+        - event: MarketCreated(indexed uint256,indexed address,string,string,string[],uint256,uint256)
+          handler: handleMarketCreated
+        - event: MarketResolved(indexed uint256,uint256,string,indexed address,string,bytes,uint256)
+          handler: handleMarketResolved
+        - event: MarketCancelled(indexed uint256,indexed address,uint256)
+          handler: handleMarketCancelled
+        - event: FeeUpdated(uint256,uint256)
+          handler: handleFeeUpdated
+        - event: ResolverUpdated(indexed address,indexed address)
+          handler: handleResolverUpdated
+        - event: FeesWithdrawn(indexed address,uint256)
+          handler: handleFeesWithdrawn
+        - event: TokensRecovered(indexed address,indexed address,uint256)
+          handler: handleTokensRecovered
+      file: ./src/mapping.ts

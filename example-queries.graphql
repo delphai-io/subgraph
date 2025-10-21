@@ -1,0 +1,248 @@
+# Example GraphQL queries for DelphAI Subgraph
+
+# Get all markets (most recent first)
+query AllMarkets {
+  markets(first: 10, orderBy: createdAt, orderDirection: desc) {
+    id
+    question
+    description
+    status
+    possibleOutcomes
+    outcome
+    outcomeIndex
+    creator {
+      id
+      marketsCreated
+    }
+    creatorAddress
+    createdAt
+    resolutionTimestamp
+    resolvedAt
+    resolvedBy
+    createdAtBlock
+  }
+}
+
+# Get open markets ready to resolve
+query OpenMarketsReadyToResolve {
+  markets(
+    where: {
+      status: Open,
+      resolutionTimestamp_lt: "1700000000" # Replace with current timestamp
+    }
+    orderBy: resolutionTimestamp
+    orderDirection: asc
+  ) {
+    id
+    question
+    description
+    possibleOutcomes
+    resolutionTimestamp
+    creator {
+      id
+    }
+  }
+}
+
+# Get resolved markets
+query ResolvedMarkets {
+  markets(
+    where: { status: Resolved }
+    orderBy: resolvedAt
+    orderDirection: desc
+  ) {
+    id
+    question
+    outcome
+    outcomeIndex
+    resolutionData
+    resolvedAt
+    resolvedBy
+    proofData
+  }
+}
+
+# Get markets by specific creator
+query MarketsByCreator($creatorAddress: String!) {
+  user(id: $creatorAddress) {
+    id
+    marketsCreated
+    marketsResolved
+    firstSeen
+    lastSeen
+    markets {
+      id
+      question
+      status
+      outcome
+      createdAt
+    }
+  }
+}
+
+# Get protocol statistics
+query ProtocolStatistics {
+  protocolStats(id: "protocol") {
+    totalMarkets
+    openMarkets
+    resolvedMarkets
+    cancelledMarkets
+    marketCreationFee
+    resolver
+    totalFeesCollected
+    lastUpdated
+  }
+}
+
+# Get a specific market with full details
+query MarketDetails($marketId: ID!) {
+  market(id: $marketId) {
+    id
+    question
+    description
+    possibleOutcomes
+    status
+    outcome
+    outcomeIndex
+    resolutionData
+    proofData
+    creator {
+      id
+      marketsCreated
+      marketsResolved
+    }
+    creatorAddress
+    createdAt
+    createdAtBlock
+    createdTxHash
+    resolutionTimestamp
+    resolvedAt
+    resolvedAtBlock
+    resolvedTxHash
+    resolvedBy
+  }
+}
+
+# Get top market creators
+query TopCreators {
+  users(
+    first: 10
+    orderBy: marketsCreated
+    orderDirection: desc
+    where: { marketsCreated_gt: 0 }
+  ) {
+    id
+    marketsCreated
+    marketsResolved
+    firstSeen
+    lastSeen
+  }
+}
+
+# Get recent fee updates
+query RecentFeeUpdates {
+  feeUpdates(first: 5, orderBy: timestamp, orderDirection: desc) {
+    id
+    oldFee
+    newFee
+    timestamp
+    blockNumber
+    transactionHash
+  }
+}
+
+# Get resolver update history
+query ResolverUpdateHistory {
+  resolverUpdates(orderBy: timestamp, orderDirection: desc) {
+    id
+    oldResolver
+    newResolver
+    timestamp
+    blockNumber
+    transactionHash
+  }
+}
+
+# Get fee withdrawals
+query FeeWithdrawals {
+  feeWithdrawals(first: 10, orderBy: timestamp, orderDirection: desc) {
+    id
+    to
+    amount
+    timestamp
+    blockNumber
+    transactionHash
+  }
+}
+
+# Search markets by question text (basic contains search)
+query SearchMarkets($searchText: String!) {
+  markets(
+    where: { question_contains: $searchText }
+    orderBy: createdAt
+    orderDirection: desc
+  ) {
+    id
+    question
+    description
+    status
+    outcome
+    createdAt
+  }
+}
+
+# Get markets created in a time range
+query MarketsInTimeRange($startTime: BigInt!, $endTime: BigInt!) {
+  markets(
+    where: {
+      createdAt_gte: $startTime
+      createdAt_lte: $endTime
+    }
+    orderBy: createdAt
+    orderDirection: desc
+  ) {
+    id
+    question
+    status
+    createdAt
+    creator {
+      id
+    }
+  }
+}
+
+# Get cancelled markets
+query CancelledMarkets {
+  markets(
+    where: { status: Cancelled }
+    orderBy: createdAt
+    orderDirection: desc
+  ) {
+    id
+    question
+    description
+    creator {
+      id
+    }
+    createdAt
+  }
+}
+
+# Get active users in last N days
+query ActiveUsers {
+  users(
+    orderBy: lastSeen
+    orderDirection: desc
+    first: 20
+  ) {
+    id
+    marketsCreated
+    marketsResolved
+    lastSeen
+    markets(first: 5, orderBy: createdAt, orderDirection: desc) {
+      id
+      question
+      status
+    }
+  }
+}

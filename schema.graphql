@@ -1,0 +1,194 @@
+"""
+DelphAI Prediction Market
+"""
+type Market @entity(immutable: false) {
+  "Market ID (sequential counter)"
+  id: ID!
+
+  "User that created the market"
+  creator: User!
+
+  "Address that created the market"
+  creatorAddress: Bytes!
+
+  "The prediction market question"
+  question: String!
+
+  "Additional context and details"
+  description: String!
+
+  "Array of possible outcome strings"
+  possibleOutcomes: [String!]!
+
+  "Timestamp when market was created"
+  createdAt: BigInt!
+
+  "Timestamp when market should be resolved"
+  resolutionTimestamp: BigInt!
+
+  "Current market status: Open, Resolved, or Cancelled"
+  status: MarketStatus!
+
+  "Index of the resolved outcome (-1 if not resolved)"
+  outcomeIndex: BigInt!
+
+  "The actual outcome string that was selected (null if not resolved)"
+  outcome: String
+
+  "AI-generated resolution explanation/proof"
+  resolutionData: String
+
+  "TEE attestation or cryptographic proof of AI execution"
+  proofData: Bytes
+
+  "Timestamp when market was resolved (0 if not resolved)"
+  resolvedAt: BigInt!
+
+  "Address that resolved the market (null if not resolved)"
+  resolvedBy: Bytes
+
+  "Block number when market was created"
+  createdAtBlock: BigInt!
+
+  "Block number when market was resolved (0 if not resolved)"
+  resolvedAtBlock: BigInt!
+
+  "Transaction hash when market was created"
+  createdTxHash: Bytes!
+
+  "Transaction hash when market was resolved (null if not resolved)"
+  resolvedTxHash: Bytes
+}
+
+"""
+Market Status Enum
+"""
+enum MarketStatus {
+  Open
+  Resolved
+  Cancelled
+}
+
+"""
+Global protocol statistics
+"""
+type ProtocolStats @entity(immutable: false) {
+  "Singleton entity - always 'protocol'"
+  id: ID!
+
+  "Total number of markets created"
+  totalMarkets: BigInt!
+
+  "Number of markets currently open"
+  openMarkets: BigInt!
+
+  "Number of markets resolved"
+  resolvedMarkets: BigInt!
+
+  "Number of markets cancelled"
+  cancelledMarkets: BigInt!
+
+  "Current market creation fee"
+  marketCreationFee: BigInt!
+
+  "Current resolver address"
+  resolver: Bytes!
+
+  "Total fees collected"
+  totalFeesCollected: BigInt!
+
+  "Last updated timestamp"
+  lastUpdated: BigInt!
+}
+
+"""
+Fee update event
+"""
+type FeeUpdate @entity(immutable: true) {
+  "Transaction hash + log index"
+  id: ID!
+
+  "Old fee amount"
+  oldFee: BigInt!
+
+  "New fee amount"
+  newFee: BigInt!
+
+  "Block timestamp"
+  timestamp: BigInt!
+
+  "Block number"
+  blockNumber: BigInt!
+
+  "Transaction hash"
+  transactionHash: Bytes!
+}
+
+"""
+Resolver update event
+"""
+type ResolverUpdate @entity(immutable: true) {
+  "Transaction hash + log index"
+  id: ID!
+
+  "Old resolver address"
+  oldResolver: Bytes!
+
+  "New resolver address"
+  newResolver: Bytes!
+
+  "Block timestamp"
+  timestamp: BigInt!
+
+  "Block number"
+  blockNumber: BigInt!
+
+  "Transaction hash"
+  transactionHash: Bytes!
+}
+
+"""
+Fee withdrawal event
+"""
+type FeeWithdrawal @entity(immutable: true) {
+  "Transaction hash + log index"
+  id: ID!
+
+  "Recipient address"
+  to: Bytes!
+
+  "Amount withdrawn"
+  amount: BigInt!
+
+  "Block timestamp"
+  timestamp: BigInt!
+
+  "Block number"
+  blockNumber: BigInt!
+
+  "Transaction hash"
+  transactionHash: Bytes!
+}
+
+"""
+User statistics
+"""
+type User @entity(immutable: false) {
+  "User address"
+  id: ID!
+
+  "Number of markets created by this user"
+  marketsCreated: BigInt!
+
+  "Number of markets resolved by this user"
+  marketsResolved: BigInt!
+
+  "Markets created by this user"
+  markets: [Market!]! @derivedFrom(field: "creator")
+
+  "First interaction timestamp"
+  firstSeen: BigInt!
+
+  "Last interaction timestamp"
+  lastSeen: BigInt!
+}

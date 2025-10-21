@@ -1,0 +1,33 @@
+{
+  "name": "delphai-subgraph",
+  "version": "1.0.0",
+  "description": "The Graph subgraph for DelphAI prediction markets",
+  "scripts": {
+    "codegen": "graph codegen",
+    "build": "graph build",
+    "deploy": "graph deploy --node https://api.studio.thegraph.com/deploy/ --version-label v0.0.1 delphai",
+    "create-local": "graph create --node http://localhost:8020/ delphai-subgraph",
+    "remove-local": "graph remove --node http://localhost:8020/ delphai-subgraph",
+    "deploy-local": "graph deploy --node http://localhost:8020/ --ipfs http://localhost:5001 delphai-subgraph"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/delphai/delphai-subgraph"
+  },
+  "keywords": [
+    "graph",
+    "subgraph",
+    "delphai",
+    "prediction-markets",
+    "ai",
+    "oracle",
+    "bsc",
+    "bnb-chain"
+  ],
+  "author": "DelphAI Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@graphprotocol/graph-cli": "^0.96.0",
+    "@graphprotocol/graph-ts": "^0.35.1"
+  }
+}
