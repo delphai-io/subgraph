@@ -38,6 +38,12 @@ type Market @entity(immutable: false) {
   "AI-generated resolution explanation/proof"
   resolutionData: String
 
+  "Array of source URLs used for resolution"
+  resolutionSources: [String!]
+
+  "Confidence level of the resolution (0-100)"
+  resolutionConfidence: Int
+
   "TEE attestation or cryptographic proof of AI execution"
   proofData: Bytes
 

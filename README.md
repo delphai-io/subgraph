@@ -16,7 +16,8 @@ This subgraph indexes the DelphAI smart contract, tracking:
 Represents a prediction market with all its data:
 - Question and description
 - Possible outcomes
-- Resolution data and AI proof
+- Resolution data, sources, and confidence level
+- AI proof (TEE attestation)
 - Creator and resolver information
 - Timestamps and block numbers
 
@@ -174,6 +175,8 @@ Get resolved markets:
     outcome
     outcomeIndex
     resolutionData
+    resolutionSources
+    resolutionConfidence
     resolvedAt
     resolvedBy
   }

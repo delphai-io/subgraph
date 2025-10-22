@@ -8,9 +8,9 @@ dataSources:
     name: DelphAI
     network: bsc
     source:
-      address: "0xAdEd0510716a00D093b0C77E6a45D92588FD51eE"
+      address: "0xA95E99848a318e37F128aB841b0CF693c1f0b4D1"
       abi: DelphAI
-      startBlock: 65410659
+      startBlock: 65493499
     mapping:
       kind: ethereum/events
       apiVersion: 0.0.7
@@ -28,7 +28,7 @@ dataSources:
       eventHandlers:
         - event: MarketCreated(indexed uint256,indexed address,string,string,string[],uint256,uint256)
           handler: handleMarketCreated
-        - event: MarketResolved(indexed uint256,uint256,string,indexed address,string,bytes,uint256)
+        - event: MarketResolved(indexed uint256,uint256,string,indexed address,string,string[],uint8,bytes,uint256)
           handler: handleMarketResolved
         - event: MarketCancelled(indexed uint256,indexed address,uint256)
           handler: handleMarketCancelled

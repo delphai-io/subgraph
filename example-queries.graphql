@@ -56,6 +56,8 @@ query ResolvedMarkets {
     outcome
     outcomeIndex
     resolutionData
+    resolutionSources
+    resolutionConfidence
     resolvedAt
     resolvedBy
     proofData
@@ -105,6 +107,8 @@ query MarketDetails($marketId: ID!) {
     outcome
     outcomeIndex
     resolutionData
+    resolutionSources
+    resolutionConfidence
     proofData
     creator {
       id

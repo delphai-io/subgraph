@@ -88,6 +88,8 @@ export function handleMarketCreated(event: MarketCreated): void {
   market.outcomeIndex = OUTCOME_NOT_RESOLVED;
   market.outcome = null;
   market.resolutionData = null;
+  market.resolutionSources = null;
+  market.resolutionConfidence = 0;
   market.proofData = null;
   market.resolvedAt = BigInt.fromI32(0);
   market.resolvedBy = null;
@@ -125,6 +127,8 @@ export function handleMarketResolved(event: MarketResolved): void {
   market.outcomeIndex = event.params.outcomeIndex;
   market.outcome = event.params.outcome;
   market.resolutionData = event.params.resolutionData;
+  market.resolutionSources = event.params.resolutionSources;
+  market.resolutionConfidence = event.params.resolutionConfidence;
   market.proofData = event.params.proofData;
   market.resolvedAt = event.params.resolvedAt;
   market.resolvedBy = event.params.resolver;
