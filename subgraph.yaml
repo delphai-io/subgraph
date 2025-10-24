@@ -6,11 +6,11 @@ schema:
 dataSources:
   - kind: ethereum
     name: DelphAI
-    network: bsc
+    network: chapel
     source:
       address: "0xA95E99848a318e37F128aB841b0CF693c1f0b4D1"
       abi: DelphAI
-      startBlock: 65493499
+      startBlock: 69965569
     mapping:
       kind: ethereum/events
       apiVersion: 0.0.7
